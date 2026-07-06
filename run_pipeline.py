@@ -147,7 +147,7 @@ def main():
 
     calib_rows = []
     if not skip_calib:
-        print("Calibration: judging 12 reference + 12 perturbed replies...")
+        print(f"Calibration: judging {len(test_cases)} reference + {len(test_cases)} perturbed replies...")
         calib_rows = run_calibration(test_cases)
 
     (RESULTS / "responses.json").write_text(
