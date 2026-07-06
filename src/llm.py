@@ -7,7 +7,8 @@ from openai import OpenAI, APIError, RateLimitError
 
 load_dotenv()
 
-MODEL = "cohere/north-mini-code:free"
+MODEL = "cohere/north-mini-code:free"          # generator
+JUDGE_MODEL = "nvidia/nemotron-3-super-120b-a12b:free"  # evaluator — different family, see README
 
 _client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
@@ -15,7 +16,7 @@ _client = OpenAI(
 )
 
 
-def chat(messages, max_tokens=2000, temperature=0.4, retries=5):
+def chat(messages, max_tokens=2000, temperature=0.4, retries=5, model=MODEL):
     """Call the LLM, returning the text content.
 
     north-mini-code is a reasoning model: it spends completion tokens on
@@ -26,7 +27,7 @@ def chat(messages, max_tokens=2000, temperature=0.4, retries=5):
     for attempt in range(retries):
         try:
             r = _client.chat.completions.create(
-                model=MODEL,
+                model=model,
                 messages=messages,
                 max_tokens=max_tokens,
                 temperature=temperature,

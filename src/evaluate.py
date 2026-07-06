@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from llm import chat
+from llm import JUDGE_MODEL, chat
 
 DATA = Path(__file__).parent.parent / "data"
 KB = (DATA / "knowledge_base.md").read_text(encoding="utf-8")
@@ -127,6 +127,7 @@ def _call_judge(system, user, required_keys, retries=3):
             [{"role": "system", "content": system}, {"role": "user", "content": user}],
             max_tokens=4000,
             temperature=0.0,
+            model=JUDGE_MODEL,  # different model family from the generator (bias firewall)
         )
         try:
             j = _extract_json(raw)
