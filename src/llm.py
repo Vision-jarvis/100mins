@@ -32,10 +32,15 @@ def chat(messages, max_tokens=2000, temperature=0.4, retries=5, model=MODEL):
                 max_tokens=max_tokens,
                 temperature=temperature,
             )
-            content = r.choices[0].message.content
-            if content:  # empty content => reasoning ate the token budget
-                return content.strip()
-            max_tokens = min(max_tokens * 2, 8000)
+            # OpenRouter can return 200 with no choices (provider error payload)
+            if not getattr(r, "choices", None):
+                err = getattr(r, "error", None)
+                print(f"  retry {attempt + 1} after {delay}s (no choices: {err})")
+            else:
+                content = r.choices[0].message.content
+                if content:  # empty content => reasoning ate the token budget
+                    return content.strip()
+                max_tokens = min(max_tokens * 2, 8000)
         except (RateLimitError, APIError) as e:
             if attempt == retries - 1:
                 raise
