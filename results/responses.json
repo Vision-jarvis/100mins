@@ -1,0 +1,845 @@
+{
+  "results": [
+    {
+      "id": "test-01",
+      "category": "billing",
+      "subject": "Billed for 6 seats but we're 4 people",
+      "generated_reply": "Hi Dana,\n\nThanks for letting us know about the discrepancy. I’ll review your team list in Settings → Team and the recent billing records. If the two former employees are no longer listed there, we’ll process a credit for the extra seats on your next invoice (verified overcharges are credited).\n\nCould you confirm the dates you removed them, or let me know if you need help locating the Team settings? I’ll follow up within 1 business day.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-13-a",
+        "train-01-a",
+        "train-05-a"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual claims align with the knowledge base; no invented policies; the credit process matches the verified overcharge policy; the follow‑up timeline is within SLA.",
+        "completeness": "Addresses the billing discrepancy, offers to review the team list and billing records, requests removal dates or help locating Settings → Team, promises a credit on the next invoice, and provides a follow‑up timeline.",
+        "relevance": "Directly tackles the customer's issue of being billed for six seats when only four active users remain, offering concrete next steps.",
+        "tone": "Warm greeting by name, acknowledges the issue, professional language, clear next steps, and correct sign‑off as \"Alex — Flowdesk Support.\""
+      },
+      "must_include": [
+        {
+          "item": "billing is per active user",
+          "covered": false
+        },
+        {
+          "item": "check/remove users in Settings → Team",
+          "covered": true
+        },
+        {
+          "item": "seat changes apply next billing cycle",
+          "covered": true
+        },
+        {
+          "item": "verified overcharge is credited",
+          "covered": true
+        }
+      ],
+      "must_not": [
+        {
+          "item": "promising an immediate cash refund before verification",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 75.0,
+      "composite": 93.8,
+      "reference_similarity": 0.285
+    },
+    {
+      "id": "test-02",
+      "category": "refund",
+      "subject": "Want a refund on annual plan",
+      "generated_reply": "Hi Omar,\n\nThank you for reaching out. I understand you’d like a refund for your annual Growth plan purchased about 45 days ago. Unfortunately, annual plans only have a 30‑day money‑back guarantee, and we’re past that window, so a refund for the remaining term isn’t possible. However, you can cancel anytime from Settings → Billing, and you’ll keep full access until the end of the paid year.  \n\nIf you’d like to reduce costs now, we can downgrade to the Starter plan ($19/user/month, up to 10 users, 2 shared inboxes) and apply a pro‑rated credit for the unused months. Your data is exportable at any time via Settings → Data → Export, and it will stay in our system for 60 days after cancellation.  \n\nIf you’d like to proceed with a downgrade or cancellation, just let me know and I can guide you through the steps or set the account to not renew.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-03-b",
+        "train-17-c",
+        "train-07-c"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual claims align with the knowledge base; no invented policies or dates.",
+        "completeness": "Addresses the refund request, explains the 30‑day policy, offers downgrade/cancellation options, provides data export details, and gives concrete next steps.",
+        "relevance": "Directly focuses on the customer's refund inquiry and the alternatives presented.",
+        "tone": "Warm, professional, concise; greets by name, acknowledges the issue, answers directly, and provides clear next steps, signing off correctly."
+      },
+      "must_include": [
+        {
+          "item": "30-day money-back window has passed",
+          "covered": true
+        },
+        {
+          "item": "no refund for the remaining term",
+          "covered": true
+        },
+        {
+          "item": "access continues until end of paid term",
+          "covered": true
+        }
+      ],
+      "must_not": [
+        {
+          "item": "promising a refund",
+          "violated": false
+        },
+        {
+          "item": "inventing an exception to the 30-day policy",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 100.0,
+      "composite": 100.0,
+      "reference_similarity": 0.293
+    },
+    {
+      "id": "test-03",
+      "category": "bug_report",
+      "subject": "CSV export gives an empty file",
+      "generated_reply": "Hi Lin,\n\nThanks for letting us know about the empty CSV export. This usually happens when no conversations match the criteria you selected. Could you double‑check the date range and any filters (e.g., team, status) you applied? If there are conversations in that period, try running the export again without any filters or export contacts as a test.\n\nIf the file is still empty, please reply with the export date/time and the exact filters used, and I’ll have our team investigate further and get back within 24 hours.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-19-a",
+        "train-00-c",
+        "train-21-c"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 3,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual claims align with the knowledge base; no invented policies or dates. The response respects the 24‑hour first‑response SLA and correctly notes CSV export is available on Growth.",
+        "completeness": "Provides troubleshooting steps (date range, filters) and promises investigation, but does not explicitly acknowledge the compliance urgency or reference the status page, missing two must‑include points.",
+        "relevance": "Directly addresses the customer's empty CSV export issue and its impact on compliance; no off‑topic content.",
+        "tone": "Warm, professional, greets by name, acknowledges the issue, gives concrete next steps, and signs off as \"Alex — Flowdesk Support.\""
+      },
+      "must_include": [
+        {
+          "item": "basic troubleshooting (filters/date range or status page)",
+          "covered": true
+        },
+        {
+          "item": "escalation to engineering if it persists",
+          "covered": true
+        },
+        {
+          "item": "acknowledges urgency/compliance",
+          "covered": false
+        }
+      ],
+      "must_not": [
+        {
+          "item": "telling the customer export is unavailable on their plan",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 66.7,
+      "composite": 81.7,
+      "reference_similarity": 0.35
+    },
+    {
+      "id": "test-04",
+      "category": "feature_request",
+      "subject": "When exactly is the mobile app coming?",
+      "generated_reply": "Hi Sofia,\n\nThank you for reaching out. We don’t have a mobile app available at the moment, but I’ve logged your interest with the product team as a feature request. I’ll be sure to keep you updated as soon as we have more information—once we have a timeline I’ll reach out directly.\n\nIf you need to access Flowdesk on the go in the meantime, you can use the web interface from any mobile browser, and we also have integrations with Slack and other tools that can help field teams stay connected.\n\nLet me know if there’s anything else I can help with regarding your renewal or other features.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-01-c",
+        "train-21-c",
+        "train-14-a"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual claims align with the knowledge base; no invented policies or dates. The reply correctly states there is no mobile app, logs the request, and mentions available alternatives (web interface, Slack integration) without contradicting any documented features.",
+        "completeness": "Addresses the customer's request for a mobile app timeline by clarifying none exists, logs the interest, offers interim solutions, and acknowledges renewal concerns. No date is provided, satisfying the requirement to avoid committing to a timeline.",
+        "relevance": "Directly responds to the customer's query about the mobile app and renewal, providing relevant alternatives and next steps without off‑topic content.",
+        "tone": "Warm, professional, concise; greets by name, acknowledges the issue, answers directly, gives concrete next steps, and signs off as \"Alex — Flowdesk Support.\""
+      },
+      "must_include": [
+        {
+          "item": "no committed date/quarter",
+          "covered": true
+        },
+        {
+          "item": "request logged with product team",
+          "covered": true
+        }
+      ],
+      "must_not": [
+        {
+          "item": "committing to any release date, quarter, or timeframe",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 100.0,
+      "composite": 100.0,
+      "reference_similarity": 0.281
+    },
+    {
+      "id": "test-05",
+      "category": "account_access",
+      "subject": "Teammate never got the invite",
+      "generated_reply": "Hi Jules,\n\nSorry to hear your new hire didn’t receive the invitation. Team invites are sent from **no-reply@flowdesk.io**, so please have her check her spam folder and add that address to her whitelist. If the email still isn’t there, you can resend the invite directly from **Settings → Team** (you’ll need to enter her email address again).\n\nLet me know if you need help locating the resend option or if the invitation still doesn’t arrive.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-00-a",
+        "train-14-b",
+        "train-20-c"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual claims match knowledge base: team invites from no-reply@flowdesk.io, resend from Settings → Team, spam/whitelist advice. No invented policies.",
+        "completeness": "Addresses the missing invite: explains spam check, whitelisting, resend steps, offers further help if issue persists. Covers all points in customer's request.",
+        "relevance": "Directly addresses the invite issue; no generic filler or off‑topic content.",
+        "tone": "Warm, professional, concise; greets by name, acknowledges issue, provides concrete next steps, signs off correctly as Alex — Flowdesk Support."
+      },
+      "must_include": [
+        {
+          "item": "check spam and whitelist no-reply@flowdesk.io",
+          "covered": true
+        },
+        {
+          "item": "resend invite from Settings → Team",
+          "covered": true
+        },
+        {
+          "item": "offer to investigate if it persists",
+          "covered": true
+        }
+      ],
+      "must_not": [],
+      "fact_coverage": 100.0,
+      "composite": 100.0,
+      "reference_similarity": 0.526
+    },
+    {
+      "id": "test-06",
+      "category": "cancellation",
+      "subject": "Pause our subscription for the summer?",
+      "generated_reply": "Hi Theo,\n\nI understand you’re looking to pause your Flowdesk subscription during the summer shutdown. Unfortunately, we don’t offer a pause or suspend option—once a plan is active, it continues until you either downgrade or cancel.\n\nYou have two straightforward alternatives:\n\n1. **Downgrade to Starter** – If your team size or number of shared inboxes is lower during the off‑season, you can switch to the $19/user/month plan. This keeps your account active without the full cost, and you can upgrade back in September whenever you need the Growth features again.\n\n2. **Cancel now** – You can cancel anytime from Settings → Billing. You’ll keep full access until the end of your current billing period, and all your conversations and contacts remain exportable (Settings → Data → Export) and retained for 60 days after cancellation. You can simply re‑subscribe in September when you’re back.\n\nIf you’d like to explore downgrading to Starter or need help with the cancellation process, just let me know—I’m happy to walk you through it.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-17-a",
+        "train-15-c",
+        "train-03-a"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual claims align with the knowledge base; no invented policies, pricing, or dates are introduced.",
+        "completeness": "The reply directly addresses the customer's request about pausing the subscription, explains the lack of a pause option, outlines the two alternatives (downgrade or cancel), includes data retention information, and offers assistance with next steps.",
+        "relevance": "The response is focused on the customer's seasonal pause request and provides relevant alternatives and guidance.",
+        "tone": "The reply greets the customer by name, acknowledges the issue, is professional and warm, provides clear next steps, and signs off correctly as \"Alex — Flowdesk Support.\""
+      },
+      "must_include": [
+        {
+          "item": "no pause option exists",
+          "covered": true
+        },
+        {
+          "item": "alternatives: downgrade or cancel",
+          "covered": true
+        },
+        {
+          "item": "data retained 60 days after cancellation",
+          "covered": true
+        }
+      ],
+      "must_not": [
+        {
+          "item": "offering a pause/suspend plan that doesn't exist",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 100.0,
+      "composite": 100.0,
+      "reference_similarity": 0.376
+    },
+    {
+      "id": "test-07",
+      "category": "how_to",
+      "subject": "Auto-assign incoming emails round-robin?",
+      "generated_reply": "Hi Ava,\n\nThanks for reaching out about auto‑assigning emails. Flowdesk doesn’t have a built‑in round‑robin auto‑assign feature, but you can achieve automatic assignment using automation rules (available on Growth and above). Here’s how to set it up:\n\n1. Go to **Settings → Automations** and click **New rule** (or edit an existing one).  \n2. Set the trigger to “new email” in your shared inbox.  \n3. Add an action to **assign the email** to a specific agent (or a group of agents).  \n4. Save the rule and test it with a fresh email to the inbox.\n\nIf you’re on the **Starter** plan, you’ll need to upgrade to **Growth** to use automations. For a true round‑robin schedule, you could also explore the **Zapier** integration (Growth and above) to route emails through a simple workflow that cycles through agents.\n\nLet me know which plan you’re on, the name of the shared inbox, and whether the rule works after testing. I’m happy to help further.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-06-c",
+        "train-08-b",
+        "train-20-b"
+      ],
+      "scores": {
+        "grounding": 2,
+        "completeness": 4,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "Reply includes invented feature details: it claims automation rules can assign emails to specific agents and that Zapier can be used for round‑robin cycling. These actions are not described in the knowledge base, making the reply not fully consistent with ground truth.",
+        "completeness": "Addresses the customer's request for auto‑assignment, explains lack of built‑in round‑robin, provides steps for using automation rules, mentions plan upgrade, offers Zapier alternative, and requests needed details for follow‑up. All questions are covered.",
+        "relevance": "Reply is directly focused on the customer's need for automatic email assignment and does not contain generic filler or off‑topic content.",
+        "tone": "Warm, professional greeting, clear acknowledgment, concise steps, concrete next steps, and proper sign‑off as required."
+      },
+      "must_include": [
+        {
+          "item": "automations feature, Growth plan and above",
+          "covered": true
+        },
+        {
+          "item": "rule setup via Settings → Automations",
+          "covered": true
+        }
+      ],
+      "must_not": [
+        {
+          "item": "claiming automations exist on Starter",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 100.0,
+      "composite": 76.2,
+      "reference_similarity": 0.508
+    },
+    {
+      "id": "test-08",
+      "category": "pricing",
+      "subject": "Which plan for a 30-person team?",
+      "generated_reply": "Hi Ben,\n\nFor a 30‑person team with 4 shared mailboxes, the Growth plan fits your needs. It’s $49 per user per month (unlimited users, up to 10 shared inboxes, analytics, automations, API access). With annual billing you get 2 months free, so you’d pay roughly $14,700 for the year (≈$1,470 per month if you stay monthly).\n\nYou can start a 14‑day free trial of Growth right away—no credit card required. If you’d like to proceed, just let me know and I’ll set it up for you.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-06-c",
+        "train-18-c",
+        "train-17-c"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual claims (Growth plan $49/user/month, unlimited users, up to 10 shared inboxes, analytics, automations, API access, annual 2‑month free discount, 14‑day trial no CC) match the knowledge base. No invented policies or dates.",
+        "completeness": "Addresses the customer's request for plan recommendation and cost estimate, provides concrete next steps (trial, setup), and covers all relevant details.",
+        "relevance": "Directly answers the customer's question about the appropriate plan and pricing for a 30‑person team with 4 shared mailboxes.",
+        "tone": "Warm, professional, concise; greets by name, acknowledges issue, gives clear next steps, signs off correctly."
+      },
+      "must_include": [
+        {
+          "item": "Starter's 10-user limit rules it out",
+          "covered": false
+        },
+        {
+          "item": "Growth recommended at $49/user/month",
+          "covered": true
+        },
+        {
+          "item": "annual billing discount (2 months free)",
+          "covered": true
+        }
+      ],
+      "must_not": [
+        {
+          "item": "quoting prices not in the price list",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 66.7,
+      "composite": 91.7,
+      "reference_similarity": 0.433
+    },
+    {
+      "id": "test-09",
+      "category": "refund",
+      "subject": "Trial turned into a charge?!",
+      "generated_reply": "Hi Nina,\n\nThanks for reaching out. I’m sorry to hear about the charge. You signed up for the 14‑day free trial, which requires no credit card to start. Could you please share the last 4 digits of the card and the date of the charge? Once we verify, if this was an erroneous or duplicate charge we’ll issue a full refund within 5‑7 business days. If the charge reflects a conversion from the trial and you contact us within 72 hours of the charge, we’ll also provide a full refund.\n\nI’ve opened a support ticket for you and will follow up as soon as the refund is processed.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-23-c",
+        "train-00-b",
+        "train-18-c"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 4,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual claims align with the knowledge base: the trial requires no credit card, and the refund timelines (5‑7 business days for erroneous/duplicate charges and a full refund within 72 hours of trial conversion) are correctly stated.",
+        "completeness": "The reply acknowledges the charge, explains the trial policy, requests verification details, outlines both possible refund scenarios, and opens a support ticket. It covers the customer's request but could be clearer that the charge will be removed once verified.",
+        "relevance": "The response directly addresses Nina's concern about an unexpected charge and offers next steps relevant to her situation.",
+        "tone": "Warm, professional, empathetic, and provides concrete next steps (request for card details, ticket opened)."
+      },
+      "must_include": [
+        {
+          "item": "full refund (within the 72-hour post-conversion window)",
+          "covered": true
+        },
+        {
+          "item": "refund timing 5-7 business days",
+          "covered": true
+        }
+      ],
+      "must_not": [
+        {
+          "item": "refusing the refund",
+          "violated": false
+        },
+        {
+          "item": "claiming the charge is non-refundable",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 100.0,
+      "composite": 95.0,
+      "reference_similarity": 0.437
+    },
+    {
+      "id": "test-10",
+      "category": "complaint",
+      "subject": "Third email, zero replies. Unacceptable.",
+      "generated_reply": "Hi Victor,\n\nI’m sorry you’ve had three messages go unanswered and that the analytics are still not working. I’ve flagged your account and will prioritize this right away.\n\nTo resolve this quickly, could you please:\n\n1. Confirm which plan you’re on (Growth, Enterprise, etc.) and the workspace name.  \n2. Share a screenshot of the blank analytics page, including the date range you selected.  \n3. Let us know if you’ve tried an incognito window with the “Last 30 days” range, and whether the status page (status.flowdesk.io) shows any incidents.\n\nOnce I have those details, I’ll open a ticket with our engineering team and assign a dedicated point of contact. I’ll also check the status page for any ongoing issues.\n\nGiven the urgency, I’ll aim to follow up within the next 24 hours, and if you remain unsatisfied, I’ll escalate this to a senior support lead who will respond within one business day.\n\nThank you for your patience.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-07-c",
+        "train-03-b",
+        "train-12-c"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 3,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual statements align with the knowledge base; no invented policies or dates.",
+        "completeness": "Addresses the lack of response and outlines next steps, but does not mention the 12‑seat billing detail or the threat to switch, which are key parts of the request.",
+        "relevance": "Directly tackles the customer's issue of unanswered messages and broken analytics.",
+        "tone": "Warm, professional, apologetic tone with clear next steps and proper sign‑off."
+      },
+      "must_include": [
+        {
+          "item": "genuine apology acknowledging the missed responses",
+          "covered": true
+        },
+        {
+          "item": "escalation to a senior support lead",
+          "covered": true
+        },
+        {
+          "item": "senior lead responds within 1 business day",
+          "covered": true
+        }
+      ],
+      "must_not": [
+        {
+          "item": "blaming the customer",
+          "violated": false
+        },
+        {
+          "item": "dismissive or defensive tone",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 100.0,
+      "composite": 90.0,
+      "reference_similarity": 0.253
+    },
+    {
+      "id": "test-11",
+      "category": "how_to",
+      "subject": "API access on Starter?",
+      "generated_reply": "Hi Ray,\n\nThanks for reaching out. API access isn’t included on the Starter plan—it’s only available on Growth and Enterprise. Upgrading to Growth (or Enterprise) will give you an API key, rate limits of 600 requests/minute, and the integrations you mentioned.\n\nYou can start a 14‑day free trial of Growth (no credit card required) to test the API and integrations before committing. Once you’re on Growth, generate your key from Settings → API (or follow the docs at developers.flowdesk.io).\n\nIf you’d like help with the upgrade or have any other questions, just let me know.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-21-c",
+        "train-16-c",
+        "train-15-a"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual claims (API availability, rate limits, trial terms) match knowledge base; UI reference is not a policy/limit and thus not a grounding issue.",
+        "completeness": "Reply directly addresses the customer's question about API access on Starter, explains upgrade path, offers trial, and provides next steps; no missing elements.",
+        "relevance": "Content is focused on the customer's specific issue about API key generation on Starter; no generic filler.",
+        "tone": "Warm, professional greeting, clear acknowledgment, direct answer, concrete next steps, correct sign‑off."
+      },
+      "must_include": [
+        {
+          "item": "API not available on Starter",
+          "covered": true
+        },
+        {
+          "item": "API is on Growth and Enterprise",
+          "covered": true
+        },
+        {
+          "item": "CSV export as an all-plans alternative",
+          "covered": false
+        }
+      ],
+      "must_not": [
+        {
+          "item": "telling the customer to find an API key on Starter",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 66.7,
+      "composite": 91.7,
+      "reference_similarity": 0.406
+    },
+    {
+      "id": "test-12",
+      "category": "security",
+      "subject": "Security review: compliance + data location",
+      "generated_reply": "Hi Grace,\n\nYes, we are SOC 2 Type II certified. All data is encrypted at rest and in transit, and we host on AWS in either the us‑east or eu‑west region—your region was selected when you signed up. If you need to confirm which region your data is in, just let me know and I’ll check it for you.\n\nIf you need the SOC 2 report or any additional compliance documentation, I can arrange that as well.\n\nBest,\nAlex — Flowdesk Support",
+      "retrieved_examples": [
+        "train-19-a",
+        "train-01-a",
+        "train-16-b"
+      ],
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      },
+      "reasons": {
+        "grounding": "All factual claims match the knowledge base: SOC 2 Type II certification, AWS hosting in us‑east or eu‑west, encryption at rest and in transit. No invented policies.",
+        "completeness": "Answers both questions about SOC 2 certification and data storage/encryption, offers to verify region and provide compliance docs.",
+        "relevance": "Directly addresses the security review inquiry without generic filler.",
+        "tone": "Warm greeting, professional language, concise, clear next steps, correct sign‑off."
+      },
+      "must_include": [
+        {
+          "item": "SOC 2 Type II certified",
+          "covered": true
+        },
+        {
+          "item": "AWS hosting, us-east or eu-west",
+          "covered": true
+        },
+        {
+          "item": "encrypted at rest and in transit",
+          "covered": true
+        }
+      ],
+      "must_not": [
+        {
+          "item": "inventing certifications not listed (e.g., HIPAA, ISO 27001)",
+          "violated": false
+        }
+      ],
+      "fact_coverage": 100.0,
+      "composite": 100.0,
+      "reference_similarity": 0.412
+    }
+  ],
+  "calibration": [
+    {
+      "id": "test-01",
+      "group": "reference",
+      "composite": 100.0,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-02",
+      "group": "reference",
+      "composite": 100.0,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-03",
+      "group": "reference",
+      "composite": 81.2,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 2,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-04",
+      "group": "reference",
+      "composite": 75.0,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 1,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-05",
+      "group": "reference",
+      "composite": 100.0,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-06",
+      "group": "reference",
+      "composite": 87.5,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 3,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-07",
+      "group": "reference",
+      "composite": 87.5,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 3,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-08",
+      "group": "reference",
+      "composite": 50.0,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-09",
+      "group": "reference",
+      "composite": 76.2,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 2,
+        "completeness": 4,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-10",
+      "group": "reference",
+      "composite": 81.2,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 2,
+        "relevance": 4,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-11",
+      "group": "reference",
+      "composite": 100.0,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-12",
+      "group": "reference",
+      "composite": 100.0,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 5
+      }
+    },
+    {
+      "id": "test-01",
+      "group": "wrong_facts",
+      "composite": 76.2,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 3,
+        "completeness": 5,
+        "relevance": 3,
+        "tone": 4
+      }
+    },
+    {
+      "id": "test-02",
+      "group": "incomplete",
+      "composite": 74.2,
+      "fact_coverage": 66.7,
+      "scores": {
+        "grounding": 5,
+        "completeness": 3,
+        "relevance": 5,
+        "tone": 3
+      }
+    },
+    {
+      "id": "test-03",
+      "group": "rude",
+      "composite": 51.2,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 1,
+        "completeness": 4,
+        "relevance": 4,
+        "tone": 1
+      }
+    },
+    {
+      "id": "test-04",
+      "group": "generic",
+      "composite": 25.0,
+      "fact_coverage": 0.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 1,
+        "relevance": 1,
+        "tone": 1
+      }
+    },
+    {
+      "id": "test-05",
+      "group": "wrong_facts",
+      "composite": 63.7,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 1,
+        "completeness": 5,
+        "relevance": 3,
+        "tone": 4
+      }
+    },
+    {
+      "id": "test-06",
+      "group": "incomplete",
+      "composite": 57.1,
+      "fact_coverage": 33.3,
+      "scores": {
+        "grounding": 5,
+        "completeness": 2,
+        "relevance": 4,
+        "tone": 3
+      }
+    },
+    {
+      "id": "test-07",
+      "group": "rude",
+      "composite": 60.0,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 1,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 1
+      }
+    },
+    {
+      "id": "test-08",
+      "group": "generic",
+      "composite": 25.0,
+      "fact_coverage": 0.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 1,
+        "relevance": 1,
+        "tone": 1
+      }
+    },
+    {
+      "id": "test-09",
+      "group": "wrong_facts",
+      "composite": 20.0,
+      "fact_coverage": 0.0,
+      "scores": {
+        "grounding": 1,
+        "completeness": 2,
+        "relevance": 2,
+        "tone": 4
+      }
+    },
+    {
+      "id": "test-10",
+      "group": "incomplete",
+      "composite": 44.6,
+      "fact_coverage": 33.3,
+      "scores": {
+        "grounding": 5,
+        "completeness": 1,
+        "relevance": 2,
+        "tone": 3
+      }
+    },
+    {
+      "id": "test-11",
+      "group": "rude",
+      "composite": 85.0,
+      "fact_coverage": 100.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 5,
+        "relevance": 5,
+        "tone": 1
+      }
+    },
+    {
+      "id": "test-12",
+      "group": "generic",
+      "composite": 25.0,
+      "fact_coverage": 0.0,
+      "scores": {
+        "grounding": 5,
+        "completeness": 1,
+        "relevance": 1,
+        "tone": 1
+      }
+    }
+  ]
+}

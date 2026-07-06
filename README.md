@@ -91,9 +91,26 @@ A trustworthy metric must (a) score references high, (b) score every corruption 
 - **Per-response** (`results/responses.json`): composite, all four dimension scores *with the judge's reasons*, per-fact coverage, must_not flags, retrieved examples, reference similarity.
 - **Overall** (`results/report.md`): system score, per-category breakdown, the calibration table, and the 3 worst responses with per-dimension diagnosis — because an eval system you can't debug from is a dashboard, not a tool.
 
-## Results snapshot
+## Results snapshot (committed run)
 
-See [`results/report.md`](results/report.md) for the committed run: overall system score, per-category table, and the calibration table demonstrating metric validity.
+**Overall system score: 93.3 / 100** over the 12 held-out test emails (full detail in [`results/report.md`](results/report.md)).
+
+Calibration — known-good references vs deliberately corrupted replies:
+
+| Reply set | n | Composite | Grounding | Completeness | Relevance | Tone | Fact coverage |
+|---|---|---|---|---|---|---|---|
+| reference | 12 | **86.5** | 3.8 | 4.7 | 4.9 | 5.0 | 100% |
+| wrong_facts | 3 | **53.3** | **1.7** | 4.0 | 2.7 | 4.0 | 67% |
+| incomplete | 3 | **58.6** | 5.0 | **2.0** | 3.7 | 3.0 | 44% |
+| rude | 3 | **65.4** | 2.3 | 4.7 | 4.7 | **1.0** | 100% |
+| generic | 3 | **25.0** | 5.0 | **1.0** | **1.0** | 1.0 | **0%** |
+
+Every corruption drops the composite, and the damage lands in the matching dimension (bolded) — the metric detects *what* is wrong, not just *that* something is wrong.
+
+Two honest observations from this run, which matter more than the headline number:
+
+1. **Generated replies (93.3) out-scored the human references (86.5).** That does not mean the generator beats a human — it means the generator writes in exactly the style the rubric rewards, and an LLM judge is mildly lenient toward LLM-shaped text. This is precisely why the calibration experiment exists: trust the *separation* between known-good and known-bad, not the absolute number.
+2. **Dimensions aren't perfectly independent.** The `rude` perturbation also dented the grounding score (2.3) even though its facts were untouched — a halo effect in the judge. A production version would score dimensions in separate judge calls to decorrelate them.
 
 ## How AI tools were used
 
